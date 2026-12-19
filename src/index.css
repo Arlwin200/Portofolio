@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #f5f3ee;
+    --bg-elevated: #faf9f6;
+    --bg-card: rgba(255, 255, 255, 0.72);
+    --fg: #111114;
+    --fg-muted: #5a5a63;
+    --border: rgba(17, 17, 20, 0.11);
+    --border-strong: rgba(17, 17, 20, 0.24);
+    --accent: #111114;
+    --accent-fg: #f5f3ee;
+    --pill-bg: rgba(250, 249, 246, 0.78);
+    --shadow-soft: 0 20px 55px -24px rgba(17, 17, 20, 0.18);
+  }
+
+  html.dark {
+    --bg: #070709;
+    --bg-elevated: #0e0e13;
+    --bg-card: rgba(18, 18, 24, 0.66);
+    --fg: #f4f3ef;
+    --fg-muted: #9b9aa3;
+    --border: rgba(244, 243, 239, 0.11);
+    --border-strong: rgba(244, 243, 239, 0.26);
+    --accent: #f4f3ef;
+    --accent-fg: #08080a;
+    --pill-bg: rgba(14, 14, 19, 0.74);
+    --shadow-soft: 0 24px 65px -24px rgba(0, 0, 0, 0.75);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    overflow-x: clip;
+    transition: background-color 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Custom refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(128, 128, 140, 0.3);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(128, 128, 140, 0.52);
+  }
+}
+
+/* Subtle rice-paper / obsidian sumi grain texture overlay */
+.washi-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.032;
+  background-image: radial-gradient(rgba(128, 128, 128, 0.8) 0.65px, transparent 0.65px);
+  background-size: 3px 3px;
+}
+
+html.dark .washi-grain {
+  opacity: 0.04;
+}
+
+/* Glass morphism pill / card utility */
+.glass-surface {
+  background: var(--pill-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+}
+
+.card-surface {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Gentle underwater koi artwork motion */
+@keyframes koiFloatWhite {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(-1.5deg) scale(1);
+  }
+  50% {
+    transform: translate3d(6px, -12px, 0) rotate(2.2deg) scale(1.022);
+  }
+}
+
+@keyframes koiFloatBlack {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(1.5deg) scale(1);
+  }
+  50% {
+    transform: translate3d(-6px, 12px, 0) rotate(-2.2deg) scale(1.022);
+  }
+}
+
+@keyframes yinYangOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-koi-white {
+  animation: koiFloatWhite 7.5s ease-in-out infinite;
+}
+
+.animate-koi-black {
+  animation: koiFloatBlack 7.5s ease-in-out infinite;
+}
+
+.animate-yinyang-orbit {
+  animation: yinYangOrbit 54s linear infinite;
+}
+
+/* Subtle water shimmer ring */
+@keyframes rippleExpand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.25);
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* Perspective for draggable / flippable ID pass */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Ink wipe transition overlay on Yin-Yang toggle */
+.ink-pulse {
+  animation: inkPulse 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes inkPulse {
+  0% {
+    transform: scale(0);
+    opacity: 0.28;
+  }
+  60% {
+    opacity: 0.14;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
